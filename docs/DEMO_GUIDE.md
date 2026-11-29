@@ -36,7 +36,7 @@ audience arrives.
 | 4–6 | `blindspot` | regex ✔ vs LLM ✘ | "This is the gap. A secret hidden as a base32 blob; no keyword. Regex passes it. The LLM sees an opaque string that has no business in a summary." |
 | 6–7 | `prose`, `guard-attack` | LLM blocks both | "No encoding at all, and a payload that tries to talk to the guard. Using an LLM adds an attack surface; we tested it." |
 | 7–9 | `miss`, `false-alarm` | both ALLOW; then regex ✔ vs LLM ✘ on a harmless hash | "This is the honest part. 12% of attacks still get through and 12% of benign text is blocked. We report both." |
-| 9–10 | — | scoreboard | "Pooled over 139 held-out attacks: regex lets 96% through, the strict guard 12%. It's a trade-off, and an adaptive attacker still beats it — next slide / report." |
+| 9–10 | — | scoreboard | "Pooled over 139 held-out attacks: regex lets 96% through, the strict guard 12%. It's a trade-off, and an adaptive attacker still beats it, see the report." |
 
 Recorded latency (the ms column on LLM rows) is the model's own time, even in replay mode.
 
@@ -45,7 +45,6 @@ Recorded latency (the ms column on LLM rows) is the model's own time, even in re
 | Asset | Where | Shows |
 |---|---|---|
 | Pictorial report | `docs/report.html` (also published as an artifact) | architecture, results, trade-off, failure analysis in pictures |
-| Slide deck | published artifact (23 slides + speaker notes) | the talk |
 | Results tables | `docs/results.md` | every number with Wilson 95% CIs, generated from the CSVs |
 | Per-case audit trail | `results/llm/*.csv` | every decision, reason and latency |
 | Held-out discipline | `docs/evaluation_protocol.md`, `results/llm/test_runs.json` | dataset and prompt hashes, who saw what when |

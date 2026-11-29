@@ -107,7 +107,7 @@ Files
                         snapshot; results/llm/ holds LLM-guard outputs, the
                         response cache, tuning logs and test_runs.json.
   docs/                 results.md (generated), evaluation_protocol.md,
-                        prompt_iterations.md, slides_outline.md.
+                        prompt_iterations.md.
 
 How to run
 ----------

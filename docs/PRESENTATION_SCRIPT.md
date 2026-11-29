@@ -1,9 +1,8 @@
 # Presentation script: AgentGuard-LLM (10 minutes, 4 speakers)
 
 Four speakers, 2 min 30 s each. Speaker order and roles below; swap names freely, the blocks are
-independent. The deck is now 24 slides (source in `docs/deck/`): the **15 presenting slides come first, in
-speaking order** (including a new *demo* slide), then 9 backup slides for questions. Speaker names
-and timings are in each slide's speaker notes.
+independent. The slide deck itself is **not part of this repository**; the slide names below refer to the
+separate presentation deck. Speaker names and timings are in that deck's speaker notes.
 
 ## Run of show
 
