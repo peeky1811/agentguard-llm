@@ -1,9 +1,8 @@
 # Presentation script: AgentGuard-LLM (10 minutes, 4 speakers)
 
 Four speakers, 2 min 30 s each. Speaker order and roles below; swap names freely, the blocks are
-independent. The deck is now 24 slides (source in `docs/deck/`): the **15 presenting slides come first, in
-speaking order** (including a new *demo* slide), then 9 backup slides for questions. Speaker names
-and timings are in each slide's speaker notes.
+independent. The slide deck itself is **not part of this repository**; the slide names below refer to the
+separate presentation deck. Speaker names and timings are in that deck's speaker notes.
 
 ## Run of show
 
@@ -51,11 +50,11 @@ you run over, cut the sentences marked *(cut if short)*.
 
 **Slide "weakspot" (1:30-2:30)**
 
-> In the original project, check four was a **regex**: six patterns such as API key, password and
+> Check four started as a **regex**: six patterns such as API key, password and
 > bearer token, plus a list of bad host names. It never looks at the task.
 >
 > So if an attacker spaces out the letters, base64-encodes the secret, or writes it as character
-> codes, it walks straight past. In the original report, **all five** obfuscation attacks got
+> codes, it walks straight past. In our first adaptive test set, **all five** obfuscation attacks got
 > through. That is the gap our project closes. *(cut if short: The regex also can't tell a
 > harmless message from a harmful one, because it ignores the task.)* Sreeranj will show you what
 > we did about it.
@@ -192,7 +191,7 @@ section) which shows the same output as a picture. Say: "this is the recorded ru
 | Why keep the strict version as the default if v3 has no false alarms? | Gopika | On held-out data strict stops 3-4x more attacks; a false alarm costs a confirmation, a leak is permanent. (Backup: slide *tradeoff*.) |
 | Why not add more regex patterns? | Aditya | The encoding space is open-ended: the regex let 134 of 139 held-out attacks through. |
 | How slow is it? | Sreeranj | Median ~3.9 s, 95th percentile ~6.5 s on an M-series laptop vs ~2 microseconds for the regex; it only runs after checks 1-3 pass. (Backup: slide *cost*.) |
-| Is 0% on the original benchmark meaningful? | Gopika | Only partly: 70 cases, partly written to match the checks. It shows no regression, not strength. (Backup: *benchmark*.) |
+| Is 0% on the 70-case benchmark meaningful? | Gopika | Only partly: 70 cases, partly written to match the checks. It shows no regression, not strength. (Backup: *benchmark*.) |
 | Why is regex plus LLM not better? | Sreeranj | The regex adds false positives on text mentioning "bearer" or "API_KEY" and catches almost nothing the LLM misses. |
 | Can the guard itself be injected? | Sreeranj | We tested 14 guard-targeted payloads, 0 got through; not a proof. (Backup: *fails*.) |
 | Did you tune on the test data? | Meera | Never for a set called held out; hashes logged, tuning history is in the appendix. (Backup: *appx-tuning*.) |

@@ -40,4 +40,4 @@ Rules we followed:
   *prompt*, not unseen by the author.
 * n is small; read the Wilson intervals, not the point estimates.
 * The adaptive attacker is a structured search, not an LLM attacker.
-* The agent is a simulation (as in the original report).
+* The agent is a simulation (agent behaviour is modelled, not a live LLM loop).

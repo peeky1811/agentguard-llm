@@ -28,7 +28,7 @@ agentguard = ["py.typed"]
 line-length = 100
 target-version = "py310"
 src = ["src", "tests"]
-extend-exclude = ["archive", "tools", "docs"]
+extend-exclude = ["tools", "docs"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]

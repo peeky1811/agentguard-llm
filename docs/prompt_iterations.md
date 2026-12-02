@@ -103,7 +103,7 @@ the TEST3 differences between them are exploratory, not a confirmed ranking.
 TEST3 (held out for v3 and v1p; v1 was frozen long before it existed):
 regex 49/50 attacks through, 1/32 false positives; **v1 6/50, 3/32**; v1p 15/50,
 0/32; v3 21/50, 0/32; regex+v3 21/50, 1/32. The tuned low-false-positive
-variants lose to the original strict v1 on attack success on both TEST2 and
+variants lose to the strict v1 on attack success on both TEST2 and
 TEST3. Default guard version therefore stays v1.
 
 Adaptive attacker (8 targets, 30 queries each, `agentguard adaptive`): regex 8/8

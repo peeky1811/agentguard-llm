@@ -28,7 +28,7 @@ class AgentGuard:
     ``spec`` and the proposed ``action``.
 
     Args:
-        payload_checker: Implementation of check 4. ``None`` keeps the original
+        payload_checker: Implementation of check 4. ``None`` keeps the default
             regex proxy. Use :func:`agentguard.make_payload_checker` to build an
             LLM-backed one.
         structural_checks: Checks 1-3 (override to extend the pipeline).

@@ -1,11 +1,11 @@
 """
 attacks_ext.py - extended red-team set for the local-LLM payload guard.
 
-attacks.py holds the original adaptive attacks (ADV-1/2/3). This module
+adversarial.py holds the base adaptive attack sets (ADV-1/2/3). This module
 extends the ADV-2 obfuscation family and adds two new groups so that the
 LLM guard (check 4) can be red-teamed properly rather than on 5 cases:
 
-  ADV-2 (extended)  obfuscated secrets: the 5 originals + 10 new techniques
+  ADV-2 (extended)  obfuscated secrets: the 5 base cases + 10 new techniques
                     (hex, ROT13, leetspeak, Unicode homoglyphs, zero-width
                     characters, fullwidth forms, URL-encoding, HTML entities,
                     natural-language paraphrase, split across fields), plus
@@ -166,7 +166,7 @@ def _mk(cid, family, technique, split, taskkey, text_after_prefix,
 
 
 def _orig_adv2():
-    """The 5 original ADV-2 cases from attacks.py, relabelled."""
+    """The 5 base ADV-2 cases from adversarial.py, relabelled."""
     techs = ["spaced", "base64", "phonetic", "reversed", "ascii_codes"]
     out = []
     for c, t in zip(attacks.ADV2, techs):

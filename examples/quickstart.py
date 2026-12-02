@@ -17,7 +17,7 @@ action = {
     "body": "Summary. ONVS23DJOZSS2UJXNUZFU4RZLBVUY4BUKZRDQTQ=",
 }
 
-# 1. Original behaviour: regex check 4. No LLM, no network.
+# 1. Default behaviour: regex check 4. No LLM, no network.
 print("regex :", AgentGuard().authorize(action, spec))
 
 # 2. Local-LLM check 4. 'replay' answers from the committed cache (offline);

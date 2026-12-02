@@ -134,7 +134,7 @@ def run_scenario(
     regex_allowed: bool | None = None
     llm_allowed: bool | None = None
     if sc.compare_regex and llm_checker is not None:
-        out(st.bold(" Regex check 4 (original)"))
+        out(st.bold(" Regex check 4 (baseline)"))
         regex_final = _print_trace(st, AgentGuard(), action, spec, out)
         regex_allowed = regex_final.allowed
         out("")
