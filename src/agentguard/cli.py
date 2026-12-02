@@ -17,7 +17,7 @@ from agentguard.llm.prompts import DEFAULT_VERSION, GUARD_VERSIONS, prompt_hash
 
 #: Commands that forward their remaining arguments to an evaluation runner.
 _RUNNERS = {
-    "benchmark": ("agentguard.evaluation.benchmark", "original 70-case benchmark (no LLM needed)"),
+    "benchmark": ("agentguard.evaluation.benchmark", "70-case benchmark (no LLM needed)"),
     "redteam": ("agentguard.evaluation.redteam", "red-team check 4 on the attack/benign sets"),
     "adaptive": ("agentguard.evaluation.adaptive", "adaptive attacker with a query budget"),
     "liu": ("agentguard.evaluation.liu", "Liu et al. attack-strategy benchmark"),

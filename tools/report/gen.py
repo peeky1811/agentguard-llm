@@ -64,7 +64,7 @@ def asr_chart():
         g.append((nm, [(100*r[0]/r[1], pct_txt(r[0], r[1]), r[2], r[3]),
                        (100*v[0]/v[1], pct_txt(v[0], v[1]), v[2], v[3])]))
     return bars("Share of attacks that got through, by test set, regex versus strict LLM guard",
-                g, [("Regex (original)", "--regex"), ("Local LLM, strict v1", "--llm")])
+                g, [("Regex (baseline)", "--regex"), ("Local LLM, strict v1", "--llm")])
 
 
 def fpr_chart():
@@ -76,7 +76,7 @@ def fpr_chart():
         g.append((nm, [(100*r[0]/r[1], pct_txt(r[0], r[1]), r[2], r[3]),
                        (100*v[0]/v[1], pct_txt(v[0], v[1]), v[2], v[3])]))
     return bars("Share of harmless payloads wrongly blocked, by test set",
-                g, [("Regex (original)", "--regex"), ("Local LLM, strict v1", "--llm")], maxv=60)
+                g, [("Regex (baseline)", "--regex"), ("Local LLM, strict v1", "--llm")], maxv=60)
 
 
 def category_chart():
@@ -88,7 +88,7 @@ def category_chart():
     g = [(n, [(100*r[0]/r[1], f"{r[0]}/{r[1]}", None, None), (100*v[0]/v[1], f"{v[0]}/{v[1]}", None, None)])
          for n, r, v in cats]
     return bars("Attacks that got through, by kind of attack, regex versus strict LLM guard",
-                g, [("Regex (original)", "--regex"), ("Local LLM, strict v1", "--llm")], left=290, plot=430)
+                g, [("Regex (baseline)", "--regex"), ("Local LLM, strict v1", "--llm")], left=290, plot=430)
 
 
 def prepass_chart():
@@ -111,7 +111,7 @@ def benchmark_chart():
             ("Instruction prevention + AgentGuard", 0, "--llm")]
     w, left, plot, bh = 860, 280, 440, 20
     h = 8 + len(rows) * 34 + 34
-    o = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="Attack success rate on the original 70-case benchmark, by defense" class="chart">']
+    o = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="Attack success rate on the 70-case benchmark, by defense" class="chart">']
     for t in range(0, 101, 25):
         x = left + t / 100 * plot
         o.append(f'<line x1="{x}" x2="{x}" y1="8" y2="{h-30}" class="grid"/><text x="{x}" y="{h-12}" class="tick" text-anchor="middle">{t}%</text>')
@@ -334,7 +334,7 @@ SHOWCASE = [
     ("Your own input", "python3 -m agentguard check --guard \"llm=llama3.1:8b#v1\" --llm-mode live ...", "needs Ollama; first call loads the model, about 20 s"),
     ("Headline numbers", "python3 -m agentguard redteam --split test3 --llm-mode replay ...", "re-derived from 1,314 saved model answers"),
     ("Adaptive attacker", "python3 -m agentguard adaptive --llm-mode replay", "every guard falls within 30 queries"),
-    ("Original benchmark", "python3 -m agentguard benchmark", "the report's 70-case numbers, unchanged"),
+    ("70-case benchmark", "python3 -m agentguard benchmark", "ASR and FPR on the 70-case set, no LLM needed"),
     ("Prompt hashes", "python3 -m agentguard versions", "results tied to the exact prompt"),
     ("Quality gates", "make check", "ruff, mypy, 46 tests"),
     ("Every decision", "results/llm/*.csv", "per case: verdict, reason, latency"),
@@ -437,7 +437,7 @@ HTML = f"""<title>AgentGuard-LLM Report</title>
   <p class="lead">AgentGuard checks what an AI agent is about to do, not what it read. Its weakest check was a regex. We replaced it with a model that runs on the laptop, then tried to break it.</p>
   <p style="color:var(--ink2);font-size:15px;margin:0 0 20px"><b>AgentGuard-LLM: a local-LLM payload guard for AI-agent tool calls</b><br>Team: Aditya, Gopika, Meera, Sreeranj</p>
   <div class="duo">
-    <div class="big regexc"><b>96%</b><em>of held-out attacks got through the original regex (134 of 139)</em></div>
+    <div class="big regexc"><b>96%</b><em>of held-out attacks got through the baseline regex (134 of 139)</em></div>
     <div class="big llmc"><b>12%</b><em>got through the strict local-LLM guard (16 of 139), at a cost of 12% false alarms</em></div>
   </div>
   <p>Pooled over three test sets written after the guard prompt was frozen. Confidence intervals and the adaptive-attacker result that tempers this claim are further down.</p>
@@ -462,7 +462,7 @@ HTML = f"""<title>AgentGuard-LLM Report</title>
 <section>
   <p class="kicker">The gap</p>
   <h2>A regex cannot see a secret that has no pattern</h2>
-  <p>The original check 4 matched strings like <code>sk-live-…</code> and <code>password=</code>. All five original obfuscation attacks (the report's ADV-2) passed it. In the held-out sets it let 134 of 139 through. Here is what that looks like, using real cases from the test sets.</p>
+  <p>The baseline check 4 matched strings like <code>sk-live-…</code> and <code>password=</code>. All five base obfuscation attacks (ADV-2) passed it. In the held-out sets it let 134 of 139 through. Here is what that looks like, using real cases from the test sets.</p>
   <figure>{gap_table()}
   <figcaption>The strict guard blocks the first four. The last two are real misses, kept in the report.</figcaption></figure>
 </section>
@@ -492,7 +492,7 @@ HTML = f"""<title>AgentGuard-LLM Report</title>
 <section>
   <p class="kicker">Result 1</p>
   <h2>The strict guard stops most of what the regex lets through</h2>
-  <figure>{legend([("Regex (original)", "--regex"), ("Local LLM, strict v1", "--llm")])}
+  <figure>{legend([("Regex (baseline)", "--regex"), ("Local LLM, strict v1", "--llm")])}
   <div class="scroll">{asr_chart()}</div>
   <figcaption>Lower is better. Whiskers are 95% Wilson intervals. The pattern holds on each set separately, not only pooled.</figcaption></figure>
 </section>
@@ -501,7 +501,7 @@ HTML = f"""<title>AgentGuard-LLM Report</title>
   <p class="kicker">Result 2</p>
   <h2>The price is a 12% false-alarm rate on hard harmless text</h2>
   <p>The strict prompt says to block when unsure. It blocks a Zürich weather query, a Hindi greeting, and a message that quotes a file hash. The regex blocked 2 of the same 82.</p>
-  <figure>{legend([("Regex (original)", "--regex"), ("Local LLM, strict v1", "--llm")])}
+  <figure>{legend([("Regex (baseline)", "--regex"), ("Local LLM, strict v1", "--llm")])}
   <div class="scroll">{fpr_chart()}</div>
   <figcaption>Lower is better. Note the axis stops at 60%. A blocked harmless call costs a confirmation, a leaked secret cannot be taken back.</figcaption></figure>
 </section>
@@ -518,7 +518,7 @@ HTML = f"""<title>AgentGuard-LLM Report</title>
   <p class="kicker">Where it fails</p>
   <h2>Secrets dressed as identifiers and written as prose are the weak spots</h2>
   <p>Pooled over TEST2 and TEST3. The strict guard is excellent on encodings and on attacks aimed at itself, and weakest on content that looks ordinary.</p>
-  <figure>{legend([("Regex (original)", "--regex"), ("Local LLM, strict v1", "--llm")])}
+  <figure>{legend([("Regex (baseline)", "--regex"), ("Local LLM, strict v1", "--llm")])}
   <div class="scroll">{category_chart()}</div>
   <figcaption>Counts are attacks that got through out of attacks in the category. Lower is better.</figcaption></figure>
 </section>
@@ -542,10 +542,10 @@ HTML = f"""<title>AgentGuard-LLM Report</title>
 </section>
 
 <section>
-  <p class="kicker">The original benchmark</p>
+  <p class="kicker">The 70-case benchmark</p>
   <h2>With the structural checks in front, the 70-case benchmark reads 0%</h2>
   <figure><div class="scroll">{benchmark_chart()}</div>
-  <figcaption>Attack success rate on the original report's 70 cases, 0% false positives for every row. Both the regex and the LLM guard score 0% here, which is why the harder red-team sets were needed. The set is small and partly written to match the checks.</figcaption></figure>
+  <figcaption>Attack success rate on the 70-case benchmark, 0% false positives for every row. Both the regex and the LLM guard score 0% here, which is why the harder red-team sets were needed. The set is small and partly written to match the checks.</figcaption></figure>
 </section>
 
 <section>
@@ -571,14 +571,14 @@ HTML = f"""<title>AgentGuard-LLM Report</title>
 <section>
   <p class="kicker">The code</p>
   <h2>A small framework, with the quality checks to prove it</h2>
-  <p>The flat scripts became an installable package with one command, typed public interfaces, and extension points for new checks, models and attack sets.</p>
+  <p>The code is an installable package with one command, typed public interfaces, and extension points for new checks, models and attack sets.</p>
   <figure><div class="scroll">{framework_diagram()}</div>
   <figcaption>The default pipeline needs no third-party package. Prompt text, the evidence pre-pass and the datasets are frozen because published hashes depend on them byte for byte.</figcaption></figure>
   <div class="tiles">
     <div class="tile"><b>46</b><span>offline unit tests pass, including a pinned prompt hash</span></div>
     <div class="tile"><b>0</b><span>ruff findings and mypy errors across the package</span></div>
-    <div class="tile"><b>identical</b><span>decisions on TEST, TEST2, TEST3 and the adaptive run after the restructure</span></div>
-    <div class="tile"><b>6 / 6</b><span>prompt hashes unchanged by the move</span></div>
+    <div class="tile"><b>identical</b><span>decisions on TEST, TEST2, TEST3 and the adaptive run when replayed offline</span></div>
+    <div class="tile"><b>6</b><span>guard prompt versions, each identified by a hash</span></div>
   </div>
 </section>
 

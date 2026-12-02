@@ -33,7 +33,7 @@ from agentguard.data.adversarial import by_class as adversarial_classes
 RESULTS_DIR = str(results_dir())
 os.makedirs(RESULTS_DIR, exist_ok=True)
 
-# Check-4 implementation used by the AgentGuard rows. None = original regex
+# Check-4 implementation used by the AgentGuard rows. None = baseline regex
 # proxy (default). Set by main() when --guard llm / llm+regex is requested.
 PAYLOAD_CHECKER = None
 
@@ -87,7 +87,7 @@ def run_agentguard(case, payload_check=True):
 
 def _latency_us(decision, t0_ns, t1_ns):
     """Wall-clock authorize() latency in microseconds. For LLM decisions we
-    report the latency of the ORIGINAL model call (stored in the cache), so a
+    report the latency of the recorded model call (stored in the cache), so a
     cached/offline replay still reports meaningful numbers."""
     meta = getattr(decision, "meta", None) or {}
     if meta.get("latency_ms") is not None:

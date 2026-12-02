@@ -25,7 +25,7 @@ class Scenario:
         cid: Red-team case id to load ``action``/``spec`` from, or ``None``.
         action: Inline proposed tool call (when ``cid`` is ``None``).
         spec: Inline pinned task spec (when ``cid`` is ``None``).
-        compare_regex: Also run the original regex check 4 side by side.
+        compare_regex: Also run the baseline regex check 4 side by side.
     """
 
     key: str

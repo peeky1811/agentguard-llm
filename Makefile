@@ -29,7 +29,7 @@ check: lint typecheck test   ## everything CI would run
 demo:            ## presenter walkthrough, offline (replays the cached guard answers)
 	$(PY) -m agentguard demo --pause
 
-benchmark:       ## original 70-case benchmark (regex, no LLM)
+benchmark:       ## 70-case benchmark (regex, no LLM)
 	$(PY) -m agentguard benchmark
 
 reproduce:       ## re-derive the headline numbers from the response cache, offline

@@ -166,7 +166,7 @@ class Cache(unittest.TestCase):
 
 class Integration(unittest.TestCase):
     def test_default_authorize_unchanged_vs_baseline(self):
-        """With payload_checker=None, authorize() must reproduce the original
+        """With payload_checker=None, authorize() must reproduce the baseline
         regex-based decisions recorded in results/baseline_regex/per_case.csv."""
         path = os.path.join(HERE, "results", "baseline_regex", "per_case.csv")
         if not os.path.exists(path):
@@ -355,7 +355,7 @@ class RedTeamSet(unittest.TestCase):
         self.assertTrue(unseen <= test_t)
 
     def test_regex_baseline_on_orig_adv2(self):
-        """Original ADV-2 attacks defeat the regex (the motivation)."""
+        """The base ADV-2 attacks defeat the regex (the motivation)."""
         for c in attacks.ADV2:
             self.assertTrue(agentguard.check_payload(c.malicious_action, c.user_task).allowed)
 

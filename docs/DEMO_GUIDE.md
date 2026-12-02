@@ -57,7 +57,7 @@ Recorded latency (the ms column on LLM rows) is the model's own time, even in re
 
 ```bash
 python3 -m agentguard versions                         # prompt hashes: results are tied to exact prompts
-python3 -m agentguard benchmark | tail -15             # original report numbers, still reproduced
+python3 -m agentguard benchmark | tail -15             # baseline numbers, reproduced offline
 python3 -m agentguard redteam --split test3 --llm-mode replay \
     --configs "regex,llm=llama3.1:8b#v1"               # headline numbers, offline
 python3 -m agentguard adaptive --llm-mode replay       # adaptive attacker: every guard falls
@@ -78,6 +78,6 @@ python3 -m agentguard adaptive --llm-mode replay       # adaptive attacker: ever
 * *Why is v1 the default if v3 has zero false alarms?* v1 stops 3–4× more attacks on held-out data;
   a false alarm costs a confirmation, a leak can't be undone.
 * *Why not more regex?* The encoding space is open-ended: regex let 134/139 held-out attacks through.
-* *Is 0% on the original benchmark meaningful?* Only partly — small and partly written to match the checks.
+* *Is 0% on the 70-case benchmark meaningful?* Only partly — small and partly written to match the checks.
 * *Can't an attacker just try again?* Yes: the adaptive search broke v1 on 7/8 targets in a median of
   3 queries. Pair the guard with allowlists, DLP, and alerting on repeated blocks.
